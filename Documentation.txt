@@ -1,0 +1,94 @@
+Etape 1:
+Installer python et VS Code
+Créer un dossier pour le projet
+Installer l'environnement virtuel sur VS Code
+Télécharger les données sur Kaggle: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
+Etape 2: comprendre les données
+Créer notebooks/01_exploration.ipynb et explorer :
+-Nombre de lignes/colonnes
+-Distribution fraude vs non-fraude (déséquilibre)
+-Statistiques de base (montants, temps)
+-Visualisations simples
+
+Etape 3: analyse approfondie
+Installer les librairies pandas numpy matplotlib seaborn scikit-learn
+-Corrélations entre variables
+-Distribution des montants pour fraudes vs normales
+-Patterns temporels (heures, jours)
+-Identification des features les plus importantes
+
+Etape 4: traitement et nettoyage des données
+Créer notebooks/02_preprocessing.ipynb :
+-Gestion des valeurs manquantes (s'il y en a)
+-Détection des outliers
+-Normalisation/standardisation des features
+-Split train/validation/test (60/20/20)
+
+Etape 5: feature engineering
+Créer de nouvelles features :
+-Agrégations temporelles : nombre de transactions dans la dernière heure
+-Features géographiques : si disponible
+-Ratios : montant/moyenne des transactions précédentes
+-Features cycliques : heure du jour (sin/cos)
+
+Etape 6: gestion du déséquilibre
+On peux utiliser 3 approches:
+-Undersampling : réduire les exemples normaux
+-Oversampling (SMOTE) : créer des exemples synthétiques de fraudes
+-Class weights : pénaliser plus les erreurs sur les fraudes
+
+Dans notre cas, on a utiliser SMOTE
+Installer SMOTE: pip install imbalanced-learn
+
+Etape 7: modelisation 
+Commencer avec le modèle régression logistique
+Créer notebooks/03_baseline_model.ipynb
+Entraîner sur train, évaluer sur validation
+Métriques clés :
+-Recall (détection des fraudes) - priorité !
+-Precision (éviter faux positifs)
+-F1-score, AUC-ROC
+-Matrice de confusion
+
+Etape 8: modelisation avancée
+On peux tester 3 algorithmes et comparer les performances:
+-Random Forest (performant): pip install scikit-learn
+-XGBoost (très performant): pip install xgboost
+-Neural Network (plus complexe): pip install tensorflow
+
+On va utiliser le modèle XGBoost et entraîner avec paramètres par défaut
+
+Etape 9: evaluation finale
+-Tester sur le test set
+-Analyser les erreurs (faux positifs/négatifs)
+-Courbe ROC, seuil optimal de décision
+-Sauvegarder le modèle final
+
+Etape 10: fastAPI
+Céer une API REST ulta-rapide (dossier api):
+
+Etape 11: dashboard
+On va utiliser streamlit (le plus simple): pip install streamlit plotly
+Créer dashboard/app.py avec:
+-Statistiques en temps réel : nb fraudes détectées, taux de faux positifs
+-Graphiques : distribution des scores de fraude, timeline des transactions suspectes, top features importantes
+-Table : dernières transactions analysées
+-Métriques de performance : latence API
+
+Etape 12: déploiement et finalisation
+Documentation (README.md, guide d'utilisation de l'API, structure etc)
+Déploiement sur github ou cloud
+
+
+Pour tester le projet:
+Tu dois avoir 2 terminaux ouverts en même temps :
+
+Terminal 1 - API :
+bashuvicorn api.main:app --reload
+# Doit afficher : Uvicorn running on http://127.0.0.1:8000
+
+Terminal 2 - Dashboard :
+bashstreamlit run dashboard/app.py
+# Doit afficher : You can now view your Streamlit app in your browser
+

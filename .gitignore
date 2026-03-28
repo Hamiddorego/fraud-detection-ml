@@ -1,0 +1,9 @@
+@"
+venv/
+.env
+__pycache__/
+*.pkl
+*.joblib
+*.bin
+data/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
